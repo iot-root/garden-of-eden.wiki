@@ -39,21 +39,30 @@ lrwxrwxrwx  1 root gpio    0 Jul 30 16:30 gpiochip0 -> ../../devices/platform/so
 
 ## Pump 
 
+see (https://pinout.xyz/pinout/pin18_gpio24/)
+
+**Pump Speed**
+Controlled by controlling on/off periods from what I can see at the moment.
+
 ```
 # Export
 echo 24 > /sys/class/gpio/export
 # Turn Pump ON
 echo 1 > /sys/class/gpio/gpio24/value
 # Turn Pump OFF
-echo 1 > /sys/class/gpio/gpio24/value
+echo 0 > /sys/class/gpio/gpio24/value
 # Read Pump Value
 cat /sys/class/gpio/gpio24/value
 ```
 
 ## Light
 
-> Note: In order to turn on/off ligth from bash, you will need to turn off first via your mobile app.
-> I need to investigate why that is but it must have a monitor or process using it.
+see (https://pinout.xyz/pinout/pin12_gpio18/)
+
+Likely using pin 18 for the PCM CLK for PWM control.
+
+> Note: In order to turn on/off light from bash, you will need to turn off first via your mobile app.
+> I need to investigate, but might be control of the PCM CLK or a is process using it when in ON state.
 
 ```
 # Export
@@ -68,13 +77,14 @@ cat /sys/class/gpio/gpio18/value
 
 ## Button
 
+See (https://pinout.xyz/pinout/pin33_gpio13/)
+
 Settings:
 ``
 active_low = 0
 direction  = in
 edge       = falling
 ``
-
 
 ```
 # Export
@@ -88,6 +98,25 @@ echo "0" > /sys/class/gpio/gpio13/active_low
 # Read value
 cat /sys/class/gpio/gpio13/value
 ```
+
+
+## Dimmer 
+GPIO12, output
+
+params: @freq, @duty
+
+Not sure how this is tied to the lights yet.
+
+## TEMP
+gpio25, in, pulldown
+used with TempSensorPCT2075
+Reference (https://www.adafruit.com/product/4369)
+
+Is this the SBC/ pi board temperature?
+
+https://pinout.xyz/pinout/pin22_gpio25/
+
+
 
 
 
