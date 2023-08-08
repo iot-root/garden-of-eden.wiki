@@ -3,9 +3,25 @@
 
 In order to use bash to control sensors, the pin must be exported first.
 
-`echo 24 > /sys/class/gpio/export`
+## Add yourself to gpio
 
-It will then appear like so
+Add gpio to your user:
+
+    `sudo usermod -aG gpio $USER`
+
+Make group active immediately (i.e. no need to sign out): 
+
+    `newgrp gpio`
+
+## Overview
+
+### Export
+
+To use the gpio pins you will first need to export them telling the system they are in use like so:
+
+    `echo 24 > /sys/class/gpio/export`
+
+The pin will then appear under the directory `/sys/class/gpio`: 
 
 ```
 gardyn-01:/sys/class/gpio $ ls -la /sys/class/gpio
@@ -30,6 +46,48 @@ echo 24 > /sys/class/gpio/export
 echo 1 > /sys/class/gpio/gpio24/value
 # Turn Pump OFF
 echo 1 > /sys/class/gpio/gpio24/value
+# Read Pump Value
+cat /sys/class/gpio/gpio24/value
 ```
+
+## Light
+
+> Note: In order to turn on/off ligth from bash, you will need to turn off first via your mobile app.
+> I need to investigate why that is but it must have a monitor or process using it.
+
+```
+# Export
+echo 18 > /sys/class/gpio/export
+# Turn ON
+echo 1 > /sys/class/gpio/gpio18/value
+# Turn OFF
+echo 0 > /sys/class/gpio/gpio18/value
+# Read Value
+cat /sys/class/gpio/gpio18/value
+```
+
+## Button
+
+Settings:
+``
+active_low = 0
+direction  = in
+edge       = falling
+``
+
+
+```
+# Export
+echo 13 > /sys/class/gpio/export
+# Set as input
+echo "in" > /sys/class/gpio/gpio13/direction
+# Detect input on falling edge, pin is pulled high
+echo "falling" > /sys/class/gpio/gpio13/edge
+# Pull input high, pressing pulls low
+echo "0" > /sys/class/gpio/gpio13/active_low
+# Read value
+cat /sys/class/gpio/gpio13/value
+```
+
 
 
