@@ -1,1 +1,3 @@
-Head over to https://discord.gg/x435BKsp and join our discussion.
+Join us on discord https://discord.gg/H35VwazSDb
+
+Looking for collaborators, ideas, reviewers, etc
