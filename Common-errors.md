@@ -9,3 +9,7 @@ Use `pip install pi-ina219` to fix the error
 # ModuleNotFoundError: No module named 'board'
 
 Use `pip install adafruit-blinka`
+
+# ModuleNotFoundError: No module named 'adafruit_ahtx0'
+
+Use `pip install adafruit-circuitpython-ahtx0`
