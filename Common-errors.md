@@ -1,0 +1,11 @@
+# Can't connect to pigpio at localhost(8888)
+
+Run `netstat -tulpn | grep 8888`, if you see no results Run `sudo pigpiod`.
+
+# ModuleNotFoundError: No module named 'ina219'
+
+Use `pip install pi-ina219` to fix the error
+
+# ModuleNotFoundError: No module named 'board'
+
+Use `pip install adafruit-blinka`
