@@ -13,3 +13,7 @@ Use `pip install adafruit-blinka`
 # ModuleNotFoundError: No module named 'adafruit_ahtx0'
 
 Use `pip install adafruit-circuitpython-ahtx0`
+
+# ModuleNotFoundError: No module named 'adafruit_pct2075'
+
+Use `pip install adafruit-circuitpython-pct2075`
