@@ -1,5 +1,51 @@
+# Camera
+Show your usb cameras:
+```
+$ lsusb
+Bus 001 Device 004: ID 0c45:6368 Microdia USB 2.0 Camera
+Bus 001 Device 003: ID 0c45:6368 Microdia USB 2.0 Camera
+```
 
-# Everything is a file in linux
+Command to help identify the video device in this case, will use /dev/video0 and /dev/video2 for left and right USB camera:
+```
+v4l2-ctl --list-devices
+bcm2835-codec-decode (platform:bcm2835-codec):
+        /dev/video10
+        /dev/video11
+        /dev/video12
+        /dev/video18
+        /dev/video31
+        /dev/media0
+
+bcm2835-isp (platform:bcm2835-isp):
+        /dev/video13
+        /dev/video14
+        /dev/video15
+        /dev/video16
+        /dev/video20
+        /dev/video21
+        /dev/video22
+        /dev/video23
+        /dev/media1
+        /dev/media2
+
+USB 2.0 Camera: USB Camera (usb-3f980000.usb-1.3):
+        /dev/video0
+        /dev/video1
+        /dev/media3
+
+USB 2.0 Camera: USB Camera (usb-3f980000.usb-1.4):
+        /dev/video2
+        /dev/video3
+        /dev/media4
+```
+Capture a image
+> Note: you may need to adjust `/dev/video{x}` based on USB device enumeration:
+
+`sudo fswebcam -d /dev/video0 -r 2500x1900 -S 2 -F 2 /tmp/capture.jpg`
+`sudo fswebcam -d /dev/video2 -r 2500x1900 -S 2 -F 2 /tmp/capture.jpg`
+
+# GPIO Everything is a file in linux
 
 In order to use bash to control sensors, the pin must be exported first.
 
