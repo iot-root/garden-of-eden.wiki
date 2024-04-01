@@ -42,8 +42,9 @@ USB 2.0 Camera: USB Camera (usb-3f980000.usb-1.4):
 Capture a image
 > Note: you may need to adjust `/dev/video{x}` based on USB device enumeration:
 
-`sudo fswebcam -d /dev/video0 -r 2500x1900 -S 2 -F 2 /tmp/capture.jpg`
-`sudo fswebcam -d /dev/video2 -r 2500x1900 -S 2 -F 2 /tmp/capture.jpg`
+`sudo fswebcam -d /dev/video0 -r 2500x1900 -S 2 -F 2 /tmp/capture_a.jpg`
+
+`sudo fswebcam -d /dev/video2 -r 2500x1900 -S 2 -F 2 /tmp/capture_b.jpg`
 
 # GPIO Everything is a file in linux
 
