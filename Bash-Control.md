@@ -46,6 +46,25 @@ Capture a image
 
 `sudo fswebcam -d /dev/video2 -r 2500x1900 -S 2 -F 2 /tmp/capture_b.jpg`
 
+## camera udev rules
+
+`sudo nano /etc/udev/rules.d/99-usb-cameras.rules`
+
+paste and save:
+
+```
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6368", KERNELS=="1-1.3", SYMLINK+="camera_1"
+SUBSYSTEM=="video4linux", ATTRS{idVendor}=="0c45", ATTRS{idProduct}=="6368", KERNELS=="1-1.4", SYMLINK+="camera_2"
+```
+
+Reload the rules
+
+`sudo udevadm control --reload-rules`
+
+Confirm 
+
+`ls -la /dev/camera*`
+
 # GPIO Everything is a file in linux
 
 In order to use bash to control sensors, the pin must be exported first.
