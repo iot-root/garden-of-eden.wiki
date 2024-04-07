@@ -4,7 +4,90 @@ The mqtt.py contains the topic discovery for HomeAssistant (HASS)
 ## HASS Setup
 1. Make sure you add the MQTT integration.
 
-
+## Schedule... 
+```
+description: Combined schedule for Gardyn light and pump control
+trigger:
+  - platform: time
+    at: "06:00:00"
+  - platform: time
+    at: "09:00:00"
+  - platform: time
+    at: "17:00:00"
+  - platform: time
+    at: "20:00:00"
+  - platform: time
+    at: "08:00:00"
+  - platform: time
+    at: "11:15:00"
+  - platform: time
+    at: "08:05:00"
+  - platform: time
+    at: "16:00:00"
+  - platform: time
+    at: "16:05:00"
+  - platform: time
+    at: "21:00:00"
+  - platform: time
+    at: "21:05:00"
+action:
+  - choose:
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.now.strftime('%H:%M:%S') == '06:00:00' }}"
+        sequence:
+          - service: light.turn_on
+            entity_id: light.gardyn_light
+            data:
+              brightness_pct: 50
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.now.strftime('%H:%M:%S') == '09:00:00' }}"
+        sequence:
+          - service: light.turn_on
+            entity_id: light.gardyn_light
+            data:
+              brightness_pct: 70
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.now.strftime('%H:%M:%S') == '11:15:00' }}"
+        sequence:
+          - service: light.turn_on
+            entity_id: light.gardyn_light
+            data:
+              brightness_pct: 100
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.now.strftime('%H:%M:%S') == '17:00:00' }}"
+        sequence:
+          - service: light.turn_on
+            entity_id: light.gardyn_light
+            data:
+              brightness_pct: 50
+      - conditions:
+          - condition: template
+            value_template: "{{ trigger.now.strftime('%H:%M:%S') == '20:00:00' }}"
+        sequence:
+          - service: light.turn_off
+            entity_id: light.gardyn_light
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.now.strftime('%H:%M:%S') in ['08:00:00', '16:00:00',
+              '21:00:00'] }}
+        sequence:
+          - service: switch.turn_on
+            entity_id: switch.gardyn_pump
+      - conditions:
+          - condition: template
+            value_template: >-
+              {{ trigger.now.strftime('%H:%M:%S') in ['08:05:00', '16:05:00',
+              '21:05:00'] }}
+        sequence:
+          - service: switch.turn_off
+            entity_id: switch.gardyn_pump
+mode: single
+```
 ## PI Setup
 
 
