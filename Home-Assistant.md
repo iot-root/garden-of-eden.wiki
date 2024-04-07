@@ -54,3 +54,9 @@ Restart the service to ensure the latest config settings are being used:
 check everything is running:
 
     sudo systemctl status mosquitto.service
+
+To test out your broker:
+
+    mosquitto_pub -h localhost -t testtopic -m "Hello, MQTT!" -u "yourusername" -P "yourpassword"
+
+
