@@ -1,3 +1,7 @@
+Make sure your activate python virtual environment before you install with pip
+
+    source venv/bin/activate
+
 # Can't connect to pigpio at localhost(8888)
 
 Run `netstat -tulpn | grep 8888`, if you see no results Run `sudo pigpiod`.
@@ -17,3 +21,9 @@ Use `pip install adafruit-circuitpython-ahtx0`
 # ModuleNotFoundError: No module named 'adafruit_pct2075'
 
 Use `pip install adafruit-circuitpython-pct2075`
+
+# NoneType dotenv'
+
+pip uninstall python-dotenv
+pip install python-dotenv
+
