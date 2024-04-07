@@ -25,12 +25,9 @@ sudo systemctl status mosquitto.service
 Create your broker username and password:
 > Note: we will have to update the `.env` so `mqtt.py` and `config.py` can pull them in.
 
-`mosquitto_passwd -c /etc/mosquitto/passwd <some_username>`
+    mosquitto_passwd -c /etc/mosquitto/passwd <some_username>
 
-
-Update you broker config:
-
-Run `sudo nano /etc/mosquitto/mosquitto.conf` and paste the following:
+Run `sudo nano /etc/mosquitto/mosquitto.conf` to edit the config file and paste the following:
 
 ```
 #/etc/mosquitto/mosquitto.conf
@@ -52,8 +49,8 @@ include_dir /etc/mosquitto/conf.d
 
 Restart the service to ensure the latest config settings are being used:
 
-`sudo systemctl restart mosquitto.service`
+    sudo systemctl restart mosquitto.service
 
 check everything is running:
 
-`sudo systemctl status mosquitto.service`
+    sudo systemctl status mosquitto.service
