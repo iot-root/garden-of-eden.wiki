@@ -61,9 +61,14 @@ Reload the rules
 
 `sudo udevadm control --reload-rules`
 
-Confirm 
+Confirm cameras aliases appear under /dev
 
-`ls -la /dev/camera*`
+    ls -la /dev/camera*
+
+Capture with alias:
+
+    sudo fswebcam -d /dev/camera_1 -r 2500x1900 -S 2 -F 2 /tmp/capture1.jpg
+
 
 # GPIO Everything is a file in linux
 
