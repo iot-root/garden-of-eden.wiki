@@ -1,5 +1,10 @@
 # Camera
-Show your usb cameras:
+
+Install fswebcam to capture image...
+
+    sudo apt install -y fswebcam
+
+Show your usb cameras product ID and vendor ID (mine show as 0c45:6368):
 ```
 $ lsusb
 Bus 001 Device 004: ID 0c45:6368 Microdia USB 2.0 Camera
