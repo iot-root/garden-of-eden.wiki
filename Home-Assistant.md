@@ -23,7 +23,7 @@ sudo systemctl status mosquitto.service
 ```
 
 Create your broker username and password:
-> Note: we will have to update the `.env` so `mqtt.py and `config.py` can pull them in.
+> Note: we will have to update the `.env` so `mqtt.py` and `config.py` can pull them in.
 `mosquitto_passwd -c /etc/mosquitto/passwd <some_username>`
 
 
