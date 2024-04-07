@@ -11,6 +11,13 @@ The mqtt.py contains the topic discovery for HomeAssistant (HASS)
 **Install MQTT Broker**
 Note: you can run the broker on any device, it doesnt have to live on the pi.
 
+```
+sudo apt-get update
+sudo apt-get upgrade
+sudo apt-get install -y mosquitto mosquitto-clients
+sudo systemctl enable mosquitto.service
+sudo systemctl status mosquitto.service
+```
 
 mosquitto_passwd -c /etc/mosquitto/passwd <username>
 
