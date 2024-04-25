@@ -22,7 +22,7 @@ Use `pip install adafruit-circuitpython-ahtx0`
 
 Use `pip install adafruit-circuitpython-pct2075`
 
-# NoneType dotenv'
+# NoneType dotenv
 
 pip uninstall python-dotenv
 pip install python-dotenv
