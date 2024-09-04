@@ -16,3 +16,5 @@ Uses Temp/Humidity Sensor DHT20
 
 Gardyn 4.0
 Uses Temp/Humidity Sensor DHT20
+Has more energy efficient lights 
+PartNumber: 24v 110018MM_LED32-v1.01 E330731 
