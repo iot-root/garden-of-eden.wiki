@@ -1,5 +1,3 @@
-# From-Scratch Installation Guide
-
 If the operating system on your Gardyn's Micro SD card won't boot, or you just want to start fresh without any proprietary software, here's how you can get it working with garden-of-eden — note that this will break connectivity with the Gardyn app.
 
 ## Disclaimer
