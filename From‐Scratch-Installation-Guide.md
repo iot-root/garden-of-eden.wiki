@@ -88,9 +88,9 @@ And this is what I recommend for a default, to match the default gardyn watering
 0 0,8,16        * * *           "${HOME}/garden-of-eden/venv/bin/python" "${HOME}/garden-of-eden/app/sensors/pump/pump.py" --on --speed 100 ; sleep $((5 * 60)) ; "${HOME}/garden-of-eden/venv/bin/python" "${HOME}/garden-of-eden/app/sensors/pump/pump.py" --off
 
 # Set lights to 35% at 6am, 70% at 7am, 35% at 9pm, and turn off at 10pm
-0 6,21          * * *           "${HOME}/bin/light" 35
-0 7             * * *           "${HOME}/bin/light" 70
-0 22            * * *           "${HOME}/bin/light" off
+0 6,21          * * *           "${HOME}/garden-of-eden/venv/bin/python" "${HOME}/garden-of-eden/app/sensors/light/light.py" --on --brightness 35
+0 7             * * *           "${HOME}/garden-of-eden/venv/bin/python" "${HOME}/garden-of-eden/app/sensors/light/light.py" --on --brightness 70
+0 22            * * *           "${HOME}/garden-of-eden/venv/bin/python" "${HOME}/garden-of-eden/app/sensors/light/light.py" --off
 
 # Collect sensor data every 30 mins
 */30 *          * * *           "${HOME}/garden-of-eden/bin/get-sensor-data.sh"
