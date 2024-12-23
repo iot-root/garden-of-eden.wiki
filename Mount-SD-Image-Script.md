@@ -51,11 +51,12 @@ if [ $? -eq 0 ]; then
     sudo chown $USER:$USER $MOUNT_POINT
 else
     echo "Failed to mount image."
-fi```
+fi
+```
 
 
 
-❯ cat unmount-image.sh
+**unmount-image.sh**
 
 ```bash
 #!/bin/bash
