@@ -52,3 +52,13 @@ if [ $? -eq 0 ]; then
 else
     echo "Failed to mount image."
 fi```
+
+
+
+❯ cat unmount-image.sh
+
+```bash
+#!/bin/bash
+
+sudo umount /mnt/gardyn
+```
