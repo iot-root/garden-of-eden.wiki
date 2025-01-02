@@ -131,6 +131,20 @@ echo 0 > /sys/class/gpio/gpio24/value
 cat /sys/class/gpio/gpio24/value
 ```
 
+**Pump Current**
+
+Not every board is populated with the pump current monitor chip , you could purchase and sold on yourself if missing [INA237AQDGSRQ1](https://www.digikey.com/en/products/detail/texas-instruments/INA237AQDGSRQ1/14641462).
+
+```bash
+gardyn@gardyn-03:~/projects/garden-of-eden $ source venv/bin/activate
+(venv) gardyn@gardyn-03:~/projects/garden-of-eden $ python app/sensors/pump/pump_power.py
+INA219 Sensor Data:
+BusVoltage, value=12.52
+BusCurrent, value=0.38109756097560976
+Power, value=3.048780487804878
+ShuntVoltage, value=0.03
+```
+
 ## Light
 
 see (https://pinout.xyz/pinout/pin12_gpio18/)
