@@ -142,4 +142,44 @@ To test out your broker:
 
     mosquitto_pub -h localhost -t testtopic -m "Hello, MQTT!" -u "yourusername" -P "yourpassword"
 
+## Camera
+
+> This is a temp solution until I work it in to the mqtt.py
+
+In your HA config, you can manually edit `configuration.yml` and add matt image topics manually
+
+```
+# Loads default set of integrations. Do not remove.
+default_config:
+
+# Load frontend themes from the themes folder
+frontend:
+  themes: !include_dir_merge_named themes
+
+automation: !include automations.yaml
+script: !include scripts.yaml
+scene: !include scenes.yaml
+
+# MQTT Configuration
+mqtt:
+  image:
+    - name: "Camera A"
+      image_topic: "gardyn/image/camera_a"
+      encoding: "b64"  # Use "b64" for Base64-encoded images or "" for raw binary
+      content_type: "image/jpeg"  # Specify the image format (e.g., image/jpeg, image/png)
+    - name: "Camera B"
+      image_topic: "gardyn/image/camera_b"
+      encoding: "b64"  # Use "b64" for Base64-encoded images or "" for raw binary
+      content_type: "image/jpeg"  # Specify the image format (e.g., image/jpeg, image/png)
+```
+
+Then you can create a script like `publish-cams.sh` with the following:
+
+```bash
+#!/bin/bash
+sudo fswebcam -d /dev/video0 -r 2500x1900 -S 2 -F 2 /tmp/capture_a.jpg
+sudo fswebcam -d /dev/video2 -r 2500x1900 -S 2 -F 2 /tmp/capture_b.jpg
+mosquitto_pub -t "gardyn/image/camera_a" -f /tmp/capture_a.jpg -u gardyn -P somepassword
+mosquitto_pub -t "gardyn/image/camera_b" -f /tmp/capture_b.jpg -u gardyn -P somepassword
+```
 
