@@ -21,7 +21,9 @@ cat "/sys/firmware/devicetree/base/model" ; echo
 # Raspberry Pi Zero W Rev 1.1
 ```
 
-5. Under "Operating System", click "`CHOOSE OS`" > "Raspberry Pi OS (other)" > "Raspberry Pi OS Lite" (32-bit for Zero W, 64-bit for Zero 2 W).
+5. Under "Operating System", click "`CHOOSE OS`" > "Raspberry Pi OS (other)" > "Raspberry Pi OS" (32-bit for Zero W, 64-bit for Zero 2 W).
+
+$${\color{red}Note:\ For\ now,\ please\ choose\ "Raspberry\ Pi\ OS\ (Legacy,\ 32-bit)"\ to\ select\ Bookworm,\ as\ there\ are\ outstanding\ compatibility\ issues\ with\ Trixie.}$$
 
 ![image](https://github.com/user-attachments/assets/7afa870a-447f-4fae-9478-f0ba3131dc16)
 
