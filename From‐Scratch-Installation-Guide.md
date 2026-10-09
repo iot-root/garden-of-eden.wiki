@@ -10,7 +10,9 @@ You're doing this entirely at your own risk. You take on full responsibility for
 
 1. You'll need to get the Micro SD card out of the raspberry pi inside the gardyn's device compartment on the underside of the lid (I can't find a teardown guide for any Gardyn devices yet, but may write one in the future if there's a need for it).
 
-2. Back up your original Gardyn Micro SD Card. You'll want this image in case you want to restore the Micro SD Card to the way it was before doing anything further to it. We can't provide you with the original files Gardyn has on there, and they don't seem willing to provide these files to end-users. I recommend taking a full image with the application of your choice. `dd` works great on Linux, and [Rufus](https://github.com/pbatard/rufus) works great on Windows. Full instructions on [usage of dd](https://forums.raspberrypi.com/viewtopic.php?t=46911) and Rufus are outside of the scope of this article, but I'll note that — for the latter — you'll want to select your USB device and click the little blue floppy disk icon pictured here: ![image](https://github.com/user-attachments/assets/41313c68-f8ac-454d-af14-593df44f6dbc) to take an image instead of writing one.
+1a. (optional) Back up your original Gardyn Micro SD Card in case you lose it. We can't provide you with the original files Gardyn has on there, and they don't seem willing to provide these files to end-users. I recommend taking a full image with the application of your choice. `dd` works great on Linux, and [Rufus](https://github.com/pbatard/rufus) works great on Windows. Full instructions on [usage of dd](https://forums.raspberrypi.com/viewtopic.php?t=46911) and Rufus are outside of the scope of this article, but I'll note that — for the latter — you'll want to select your USB device and click the little blue floppy disk icon pictured here: ![image](https://github.com/user-attachments/assets/41313c68-f8ac-454d-af14-593df44f6dbc) to take an image instead of writing one.
+
+2. Grab a different, known-good SD card from a reputable brand so you don't need to worry about capacity fraud. A 16 GB should have plenty of space for our purposes.
 
 3. Download, install, and open the [Raspberry Pi Imager](https://www.raspberrypi.com/software/). If you have a firewall, allow the imager through the firewall, close it, and then re-launch before continuing.
 
@@ -21,9 +23,9 @@ cat "/sys/firmware/devicetree/base/model" ; echo
 # Raspberry Pi Zero W Rev 1.1
 ```
 
-5. Under "Operating System", click "`CHOOSE OS`" > "Raspberry Pi OS (other)" > "Raspberry Pi OS" (32-bit for Zero W, 64-bit for Zero 2 W).
+5. Under "OS", select "Raspberry Pi OS" (Legacy, 32-bit).
 
-$${\color{red}Note:\ For\ now,\ please\ choose\ "Raspberry\ Pi\ OS\ (Legacy,\ 32-bit)"\ to\ select\ Bookworm,\ as\ there\ are\ outstanding\ compatibility\ issues\ with\ Trixie.}$$
+$${\color{red}Note:\ Garden\ of\ Eden\ currently\ has\ some\ compatibility\ issues\ with\ Non-Legacy\ Trixie.}$$
 
 ![image](https://github.com/user-attachments/assets/7afa870a-447f-4fae-9478-f0ba3131dc16)
 
