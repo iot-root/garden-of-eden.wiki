@@ -118,7 +118,7 @@ For your convenience, find some known good values for manufacturers I could find
 | SanDisk           | 0x5344 (SD) | 0x000003 |
 | Silicon Power     | 0x5350 (SP) | 0x000031 |
 | Strontium         | 0x5446 (TF) | 0x000084 |
-| Toshiba           | 0x544d (TM) | 0x000002 |
+| Toshiba / Kioxia  | 0x544d (TM) | 0x000002 |
 | Transcend         | 0x4a45 (JE) | 0x000074 |
 | Transcend         | 0x004a (J)  | 0x000074 |
 
